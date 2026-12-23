@@ -54,6 +54,11 @@ defmodule LiveviewPortfoliioWeb.SiteTest do
     assert_error_sent 404, fn -> get(conn, "/blog/nope") end
   end
 
+  test "posts are newest first" do
+    dates = Enum.map(Blog.posts(), & &1.date)
+    assert dates == Enum.sort(dates, {:desc, Date})
+  end
+
   test "old addresses still lead somewhere", %{conn: conn} do
     assert conn |> get("/about-me") |> redirected_to(301) == "/#about"
     assert conn |> get("/work") |> redirected_to(301) == "/#work"

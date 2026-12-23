@@ -40,7 +40,7 @@ defmodule LiveviewPortfoliio.Blog do
              html: MDEx.to_html!(body, extension: [table: true], render: [unsafe: false])
            )
          end)
-         |> Enum.sort_by(&{&1.date, &1.slug}, :desc)
+         |> Enum.sort_by(&{Date.to_iso8601(&1.date), &1.slug}, :desc)
 
   def posts, do: Enum.filter(@posts, &(not &1.draft or show_drafts?()))
   def get(slug), do: Enum.find(posts(), &(&1.slug == slug))
