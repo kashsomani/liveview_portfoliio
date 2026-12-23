@@ -1,21 +1,9 @@
-# LiveviewPortfoliio
+# kashsomani.com
 
-To start your Phoenix server:
+My website. Phoenix LiveView, plain CSS, no database.
 
-  * Run `mix setup` to install and setup dependencies
-  * Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
-
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
-
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
-
-## Learn more
-
-  * Official website: https://www.phoenixframework.org/
-  * Guides: https://hexdocs.pm/phoenix/overview.html
-  * Docs: https://hexdocs.pm/phoenix
-  * Forum: https://elixirforum.com/c/phoenix-forum
-  * Source: https://github.com/phoenixframework/phoenix
-
-
- elixir --erl "-detached" -S mix phx.server
+- `mix setup`, then `mix phx.server`, and open http://localhost:4000
+- `mix check` compiles, checks the formatting and runs the tests
+- Blog posts are Markdown files in `priv/blog`. `draft: true` keeps a post off the live site; take the line out to publish it
+- The window on the front page is `lib/liveview_portfoliio/window.ex`
+- A push to `main` puts it live on Fly

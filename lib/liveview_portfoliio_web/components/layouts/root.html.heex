@@ -1,27 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" class="[scrollbar-gutter:stable] h-full">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <.live_title suffix=" · KS">
-      <%= assigns[:page_title] || "KS" %>
+    <.live_title default="Kash Somani" suffix={assigns[:page_title] && " · Kash Somani"}>
+      {assigns[:page_title]}
     </.live_title>
+    <meta
+      name="description"
+      content={
+        assigns[:description] ||
+          "Kash Somani is a software engineer in Seattle and the founder of OONEE, a cozy place for friends to talk, call and play."
+      }
+    />
+    <meta property="og:title" content={assigns[:page_title] || "Kash Somani"} />
+    <meta
+      property="og:description"
+      content={assigns[:description] || "Software engineer in Seattle. Founder of OONEE."}
+    />
+    <meta property="og:type" content={if assigns[:page_title], do: "article", else: "website"} />
+    <meta property="og:image" content="https://kashsomani.com/images/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171c" />
+    <link rel="icon" type="image/svg+xml" href={~p"/images/icon.svg"} />
+    <link rel="preload" href={~p"/fonts/jost.woff2"} as="font" type="font/woff2" crossorigin />
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
     <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}>
     </script>
-    <link rel="icon" type="image/x-icon" href={~p"/images/logo-md.png"} />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/atom-one-dark.min.css"
-    />
   </head>
-  <body class=" min-h-full flex flex-col" data-theme="black">
-    <%= @inner_content %>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/highlight.min.js">
-    </script>
-    <script>
-      hljs.highlightAll();
-    </script>
+  <body>
+    {@inner_content}
   </body>
 </html>

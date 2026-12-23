@@ -4,8 +4,8 @@ defmodule LiveviewPortfoliio.MixProject do
   def project do
     [
       app: :liveview_portfoliio,
-      version: "0.1.0",
-      elixir: "~> 1.14",
+      version: "2.0.0",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
@@ -14,11 +14,13 @@ defmodule LiveviewPortfoliio.MixProject do
     ]
   end
 
+  def cli, do: [preferred_envs: [check: :test]]
+
   def releases do
     [
       liveview_portfoliio: [
         include_executables_for: [:unix],
-        steps: [:assemble, :tar]
+        steps: [:assemble]
       ]
     ]
   end
@@ -29,7 +31,7 @@ defmodule LiveviewPortfoliio.MixProject do
   def application do
     [
       mod: {LiveviewPortfoliio.Application, []},
-      extra_applications: [:logger, :runtime_tools, :ssl]
+      extra_applications: [:logger, :runtime_tools]
     ]
   end
 
@@ -42,31 +44,16 @@ defmodule LiveviewPortfoliio.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:hackney, "~> 1.9"},
-      {:phoenix, "~> 1.7.14"},
+      {:phoenix, "~> 1.8"},
       {:phoenix_html, "~> 4.1"},
-      {:phoenix_live_reload, "~> 1.2", only: :dev},
-      # TODO bump on release to {:phoenix_live_view, "~> 1.0.0"},
-      {:phoenix_live_view, "~> 1.0.0-rc.1", override: true},
-      {:floki, ">= 0.30.0", only: :test},
-      {:phoenix_live_dashboard, "~> 0.8.3"},
-      {:esbuild, "~> 0.8", runtime: Mix.env() == :dev},
-      {:tailwind, "~> 0.2", runtime: Mix.env() == :dev},
-      {:heroicons,
-       github: "tailwindlabs/heroicons",
-       tag: "v2.1.1",
-       sparse: "optimized",
-       app: false,
-       compile: false,
-       depth: 1},
-      {:swoosh, "~> 1.5"},
-      {:finch, "~> 0.13"},
-      {:telemetry_metrics, "~> 1.0"},
-      {:telemetry_poller, "~> 1.0"},
-      {:gettext, "~> 0.20"},
+      {:phoenix_live_view, "~> 1.2"},
+      {:phoenix_live_reload, "~> 1.7", only: :dev},
+      {:lazy_html, "~> 0.1", only: :test},
+      {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
+      {:mdex, "~> 0.8"},
       {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.1.1"},
-      {:bandit, "~> 1.5"}
+      {:dns_cluster, "~> 0.3"},
+      {:bandit, "~> 1.16"}
     ]
   end
 
@@ -78,14 +65,9 @@ defmodule LiveviewPortfoliio.MixProject do
   # See the documentation for `Mix` for more info on aliases.
   defp aliases do
     [
-      setup: ["deps.get", "assets.setup", "assets.build"],
-      "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
-      "assets.build": ["tailwind liveview_portfoliio", "esbuild liveview_portfoliio"],
-      "assets.deploy": [
-        "tailwind liveview_portfoliio --minify",
-        "esbuild liveview_portfoliio --minify",
-        "phx.digest"
-      ]
+      setup: ["deps.get", "esbuild.install --if-missing", "esbuild liveview_portfoliio"],
+      "assets.deploy": ["esbuild liveview_portfoliio --minify", "phx.digest"],
+      check: ["compile --warnings-as-errors", "format --check-formatted", "test"]
     ]
   end
 end

@@ -1,24 +1,28 @@
 defmodule LiveviewPortfoliioWeb.ErrorHTML do
-  @moduledoc """
-  This module is invoked by your endpoint in case of errors on HTML requests.
-
-  See config/config.exs.
-  """
+  @moduledoc "Pages for errors: a whole page each, as no layout is around them."
   use LiveviewPortfoliioWeb, :html
 
-  # If you want to customize your error pages,
-  # uncomment the embed_templates/1 call below
-  # and add pages to the error directory:
-  #
-  #   * lib/liveview_portfoliio_web/controllers/error_html/404.html.heex
-  #   * lib/liveview_portfoliio_web/controllers/error_html/500.html.heex
-  #
-  # embed_templates "error_html/*"
+  def render("404.html", assigns), do: page(assign(assigns, :say, "There's nothing here."))
+  def render(_, assigns), do: page(assign(assigns, :say, "Something broke. That one's on me."))
 
-  # The default is to render a plain text page based on
-  # the template name. For example, "404.html" becomes
-  # "Not Found".
-  def render(template, _assigns) do
-    Phoenix.Controller.status_message_from_template(template)
+  defp page(assigns) do
+    ~H"""
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{@say}</title>
+        <link rel="stylesheet" href={~p"/assets/app.css"} />
+      </head>
+      <body>
+        <main class="lost">
+          <Layouts.mark />
+          <h1>{@say}</h1>
+          <a class="go" href="/">Back to the front page</a>
+        </main>
+      </body>
+    </html>
+    """
   end
 end
