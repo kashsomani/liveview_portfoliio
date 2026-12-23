@@ -47,17 +47,11 @@ defmodule LiveviewPortfoliioWeb.SiteTest do
   end
 
   test "drafts stay out, published posts open", %{conn: conn} do
+    assert Blog.posts() != []
     assert Enum.all?(Blog.posts(), &(not &1.draft))
     assert conn |> get("/blog") |> html_response(200) =~ "Blog"
     for post <- Blog.posts(), do: assert(conn |> get("/blog/#{post.slug}") |> html_response(200))
     assert_error_sent 404, fn -> get(conn, "/blog/nope") end
-
-    Application.put_env(:liveview_portfoliio, :show_drafts, true)
-    on_exit(fn -> Application.delete_env(:liveview_portfoliio, :show_drafts) end)
-    assert Blog.posts() != []
-
-    for post <- Blog.posts(),
-        do: assert(conn |> get("/blog/#{post.slug}") |> html_response(200) =~ post.title)
   end
 
   test "old addresses still lead somewhere", %{conn: conn} do

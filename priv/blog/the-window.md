@@ -1,7 +1,6 @@
 title: The window on my front page
 date: 2026-12-23
 summary: My logo always looked like stained glass. Now it is, and everyone who visits shares the same window.
-draft: true
 ---
 I've had this logo for years: some bars, two circles and a K. When I sat down to redo this site, it finally clicked that it looks like a stained glass window.
 
