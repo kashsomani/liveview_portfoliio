@@ -1,5 +1,5 @@
 title: Three seconds from Singapore to Amsterdam
-date: 2026-12-23
+date: 2026-10-22
 summary: Messages were slow across the world, and the fix wasn't a faster database. It was asking it fewer questions.
 ---
 I tested OONEE with one browser in Singapore and one in Amsterdam. A direct message took three seconds to arrive. If I sent six quickly, the last one could take ten.

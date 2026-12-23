@@ -1,5 +1,5 @@
 title: OONEE, so far
-date: 2026-12-23
+date: 2026-11-19
 summary: What I'm building, how it's made, and what turned out to be harder than I thought.
 ---
 OONEE is a place for your friends. You get group chats, voice and video calls, and games, and it's meant to feel like sitting around a fire more than sitting in an office.

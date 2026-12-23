@@ -1,5 +1,5 @@
 title: Day job, night job
-date: 2026-12-23
+date: 2026-09-17
 summary: I work at Snowflake by day and build OONEE by night. They're nothing alike, and each one makes me better at the other.
 ---
 By day I'm a senior software engineer at Snowflake. By night I build OONEE, a chat app, on my own. One is a big company with a lot of people and a lot of data. The other is just me.
