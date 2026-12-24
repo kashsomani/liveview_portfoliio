@@ -4,7 +4,7 @@ summary: What I'm building, how it's made, and what turned out to be harder than
 ---
 OONEE is a place for your friends. You get group chats, voice and video calls, and games, and it's meant to feel like sitting around a fire more than sitting in an office.
 
-I started it in April 2026 as a one-person team. I also picked a language I'd barely used, which is either brave or silly.
+I started it in February 2026 as a one-person team. I also picked a language I'd barely used, which is either brave or silly.
 
 ## Why Elixir
 
