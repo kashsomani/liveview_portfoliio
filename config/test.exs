@@ -20,3 +20,6 @@ config :phoenix, :plug_init_mode, :runtime
 # Enable helpful, but potentially expensive runtime checks
 config :phoenix_live_view,
   enable_expensive_runtime_checks: true
+
+# the bot answers at once
+config :liveview_portfoliio, :bot_pause, 0

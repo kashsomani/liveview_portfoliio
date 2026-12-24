@@ -9,6 +9,7 @@ defmodule LiveviewPortfoliio.Application do
        query: Application.get_env(:liveview_portfoliio, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: LiveviewPortfoliio.PubSub},
       LiveviewPortfoliio.Window,
+      {DynamicSupervisor, name: LiveviewPortfoliio.Matches, max_children: 300},
       LiveviewPortfoliioWeb.Endpoint
     ]
 

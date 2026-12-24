@@ -6,9 +6,16 @@ defmodule LiveviewPortfoliioWeb.HomeLive do
   @gap_ms 80
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(_params, session, socket) do
     if connected?(socket), do: Window.subscribe()
-    {:ok, assign(socket, glass: Window.glass(), last: nil, posts: Enum.take(Blog.posts(), 4))}
+
+    {:ok,
+     assign(socket,
+       glass: Window.glass(),
+       last: nil,
+       posts: Enum.take(Blog.posts(), 4),
+       visitor: session["visitor"]
+     )}
   end
 
   @impl true
@@ -162,6 +169,25 @@ defmodule LiveviewPortfoliioWeb.HomeLive do
           alt="A circle in OONEE: friends planning a day of skating, with an event card and who's going"
           loading="lazy"
         />
+      </section>
+
+      <section class="arcade" id="play">
+        <div class="text">
+          <h2>Your move</h2>
+          <p>
+            I made two games out of this window. This one's called Takeover, and it's you against
+            a bot I wrote. Pick a color: your glass turns that color, and takes every pane of it
+            that it touches.
+          </p>
+          <p class="links">
+            <.link class="go" navigate={~p"/play/takeover"}>Open the full game</.link>
+            <.link navigate={~p"/play/four-colors"}>Or try Four Colors</.link>
+          </p>
+        </div>
+        {live_render(@socket, LiveviewPortfoliioWeb.TakeoverLive,
+          id: "takeover",
+          session: %{"visitor" => @visitor}
+        )}
       </section>
 
       <section class="work" id="work">

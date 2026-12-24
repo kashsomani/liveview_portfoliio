@@ -30,6 +30,7 @@ defmodule LiveviewPortfoliioWeb.Layouts do
       <nav aria-label="Pages">
         <a href="/#oonee">OONEE</a>
         <a href="/#work">Work</a>
+        <.link navigate={~p"/play"}>Play</.link>
         <.link navigate={~p"/blog"}>Blog</.link>
         <a href="/#about">About</a>
       </nav>
