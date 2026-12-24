@@ -331,7 +331,9 @@ defmodule LiveviewPortfoliioWeb.TakeoverLive do
                 {String.capitalize(level)}
               </button>
             </div>
-            <p class="thought">{thought(assigns) || "The bot plans ahead. On hard, a long way."}</p>
+            <p class="thought">
+              {thought(assigns) || "On hard the bot looks a long way ahead, and goes first."}
+            </p>
           </div>
 
           <p class="links">

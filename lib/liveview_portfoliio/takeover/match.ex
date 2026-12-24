@@ -102,20 +102,15 @@ defmodule LiveviewPortfoliio.Takeover.Match do
   end
 
   def handle_cast({:again, visitor}, %{game: %{winner: winner}} = match) when winner != nil do
-    if seat(match, visitor) do
-      # against the bot you always go first; friends take turns at it
-      first = if match.b == :bot, do: :a, else: Takeover.other(match.first)
-
-      {:noreply, tell(%{match | game: Takeover.new(seed(), first), first: first, thought: nil}),
-       @idle}
-    else
-      {:noreply, match, @idle}
-    end
+    if seat(match, visitor),
+      do: {:noreply, new_game(match), @idle},
+      else: {:noreply, match, @idle}
   end
 
+  # A new level is a new game, so a win on hard was hard all the way through
   def handle_cast({:level, visitor, level}, %{b: :bot} = match) do
-    if visitor == match.a and level in Bot.levels(),
-      do: {:noreply, tell(%{match | level: level}), @idle},
+    if visitor == match.a and level in Bot.levels() and level != match.level,
+      do: {:noreply, new_game(%{match | level: level, wins: %{a: 0, b: 0}}), @idle},
       else: {:noreply, match, @idle}
   end
 
@@ -134,21 +129,40 @@ defmodule LiveviewPortfoliio.Takeover.Match do
   def handle_info(:timeout, %{here: here} = match) when here == %{}, do: {:stop, :normal, match}
   def handle_info(_, match), do: {:noreply, match, @idle}
 
+  # Going first is worth a lot: two equal players win about 7 in 10 that way. So
+  # friends take turns at it, you get it against the bot, and on hard the bot does.
+  defp new_game(match) do
+    first =
+      case match do
+        %{b: :bot, level: "hard"} -> :b
+        %{b: :bot} -> :a
+        _ -> Takeover.other(match.first)
+      end
+
+    match = %{match | game: Takeover.new(seed(), first), first: first, thought: nil}
+    wake_bot(match)
+    tell(match)
+  end
+
+  defp wake_bot(%{b: :bot, game: %{turn: :b, winner: nil}}),
+    do: Process.send_after(self(), :bot, @pause)
+
+  defp wake_bot(_), do: :ok
+
   defp move(match, color) do
     case Takeover.play(match.game, color) do
       same when same == match.game ->
         {:noreply, match, @idle}
 
       game ->
-        if match.b == :bot and game.turn == :b and game.winner == nil,
-          do: Process.send_after(self(), :bot, @pause)
-
         wins =
           if game.winner in [:a, :b],
             do: Map.update!(match.wins, game.winner, &(&1 + 1)),
             else: match.wins
 
-        {:noreply, tell(%{match | game: game, wins: wins}), @idle}
+        match = %{match | game: game, wins: wins}
+        wake_bot(match)
+        {:noreply, tell(match), @idle}
     end
   end
 

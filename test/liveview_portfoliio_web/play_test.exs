@@ -42,6 +42,26 @@ defmodule LiveviewPortfoliioWeb.PlayTest do
     assert render(view) =~ "boards"
   end
 
+  test "hard is a new game, and the bot goes first" do
+    conn = new_person()
+    {:ok, view, _} = live(conn, "/play/takeover")
+    match = Match.find_solo(visitor(conn))
+    pick(view, match)
+    {:ok, before} = Match.peek(match)
+    view |> element("button[phx-value-level=hard]") |> render_click()
+
+    until(fn ->
+      {:ok, now} = Match.peek(match)
+      now.first == :b and now.game.turn == :a and now.thought != nil
+    end)
+
+    {:ok, now} = Match.peek(match)
+    assert now.game.glass != before.game.glass
+    # the same level again changes nothing
+    view |> element("button[phx-value-level=hard]") |> render_click()
+    assert {:ok, ^now} = Match.peek(match)
+  end
+
   test "the front page has the same game, and it survives leaving" do
     conn = new_person()
     {:ok, home, _} = live(conn, "/")
